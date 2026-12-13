@@ -14,6 +14,19 @@
     p { line-height: 1.75; overflow-wrap: anywhere; }
     a { color: #236455; }
     .meta { color: #52645e; }
+    nav { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 1.5rem; }
+    nav a { padding: .7rem .8rem; border-radius: 10px; text-decoration: none; }
+    nav a:hover, nav a:focus-visible { text-decoration: underline; }
+    nav a[aria-current] { background: #236455; color: #fff; }
+    /* Fragments also select a translation when scripting is disabled. Keep Korean last for older app links. */
+    article { display: none; scroll-margin-top: 16rem; }
+    #ko, article:target { display: block; }
+    article:target ~ #ko { display: none; }
+    article:lang(ko) { word-break: keep-all; }
+    @media (max-width: 520px) {
+      main { margin: 0 auto; width: 100%; border-radius: 0; }
+      nav a { padding-inline: .65rem; }
+    }
     @media (prefers-color-scheme: dark) {
       :root { color: #edf4ef; background: #142322; }
       main { background: #233835; }
@@ -24,40 +37,199 @@
 </head>
 <body>
 <main>
-  <h1>달아래 오목 개인정보처리방침</h1>
-  <p class="meta">Gomoku Under the Moon · Android<br>0.51부터 적용 · 0.62의 누적 전적 저장과 보상 광고 미리 불러오기 반영</p>
+  <nav>
+    <a href="#ko" lang="ko" hreflang="ko">한국어</a>
+    <a href="#en" lang="en" hreflang="en">English</a>
+    <a href="#ja" lang="ja" hreflang="ja">日本語</a>
+    <a href="#zh-Hans" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+    <a href="#zh-Hant" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+  </nav>
+  <article id="en" lang="en">
+    <h1>Gomoku Under the Moon Privacy Policy</h1>
+    <p class="meta">Android · Applies from version 0.51 · Includes cumulative results and rewarded ad preloading from 0.62</p>
+    <h2>1. Offline play and device storage</h2>
+    <p>You can play without signing up. Solo game records, settings, match scores, shop points and collected items are stored on your device. You can remove local data by clearing app data or uninstalling the app.</p>
+    <h2>2. Online games</h2>
+    <p>From version 0.54, friend matches and public matchmaking are available to players aged 14 or older. Versions through 0.53 require players to be at least 18. We use the age range and parental approval status shared by Google Play only to check eligibility for online play. We do not use them for ads. Access is restricted if parental approval is pending or denied, or a required age check is incomplete.</p>
+    <p>In versions with nicknames, choosing an online mode confirms that you are at least 14, as explained on the selection screen. If Play does not provide an age range or the range spans the age of 14, we rely on this choice and previous answers only where sharing age information is optional. Access is restricted if the check fails or indicates that you are under 14. Older versions may ask for your age in years where self-declaration is allowed.</p>
+    <p>If you have not declared your age group, the Moonlight Shop asks your age before you can watch an ad. From version 0.54, the app converts your answer on your device into one of four groups for online play and ad protections (under 14, 14–15, 16–17, or 18 and over). Your exact age is neither saved nor sent. Clearing app data removes the age group.</p>
+    <p>Public matches process matching preferences, game progress, a random installation ID, seat credentials and your network IP address. Google Play Integrity checks the installation and device at entry. The server uses a hash of the installation ID for matchmaking, reconnection, rate limits, reports and blocking. Human opponents see moves and game state. Versions without nickname support generate a name for each public match.</p>
+    <p>Versions with nicknames store a random nickname number and recent results on the device. You can generate a new nickname in Settings. When you create or join a friend room, request public matchmaking, or request or accept a rematch, the app sends the number and the win, draw and loss counts for up to the last 10 confirmed matches in that mode. Public results include games against bots. These details are handled with queue or room data and shown to your connected opponent. Their app displays your nickname in their chosen language without receiving your language setting.</p>
+    <p>From 0.62, cumulative wins, losses and draws in public and friend matches stay on your device. To avoid counting results or awarding wins twice, the device stores a hash of the room code, the round and the room expiry time.</p>
+    <p>When both players use supported versions, they can exchange five preset emoji during a game. The server holds the last emoji number, send time and round for each seat in memory for delivery to the opponent for up to 3 seconds. It does not keep an emoji history.</p>
+    <p>From 0.52, the app stores up to 10 recent public results locally to choose a bot difficulty. Queue checks send the chosen difficulty. Games against bots are labeled.</p>
+    <p>Friend matches use an invitation code to find a room. The server processes the room code, a hash of the seat credentials, moves, game state and network IP address for rate limiting. Reports record the room identifier, a hash distinguishing the seat and the selected reason. Blocking a room closes it. There is no chat, free-text profile, photo or audio sharing.</p>
+    <h2>3. Retention and deletion</h2>
+    <p>A public queue request lasts about 90 seconds. You have about 30 seconds to claim a match. Room data is kept for 2 hours by default. The server retains rate-limit records for about 5 minutes after the last allowed request, match reports for 30 days and public match blocks for 180 days.</p>
+    <p>Deleting online data from the online screen resets the local online ID, connection details, nickname, recent and cumulative public and friend results, and duplicate checks. Match score and shop balance are kept. Server records expire according to their respective retention periods.</p>
+    <h2>4. Optional rewarded ads</h2>
+    <p>From 0.54, players aged 14 or older may choose to watch rewarded ads. No ads are requested before you declare your age group or if you are under 14. Versions through 0.53 only offer ads to those who declare they are 18 or older.</p>
+    <p>The app sends protection settings to Google ad services based on the age group you declare. Personalized ads are disabled for ages 14–17. Ages 14–15 receive under-age-of-consent protections and ages 16–17 receive teen protections. Only general-audience ads are requested at any age. Ads are not requested if the necessary consent process cannot be completed.</p>
+    <p>From 0.62, when eligible players open the Moonlight Shop or complete the age check, the app checks Google consent status. If allowed, the app may preload one ad before you tap to watch. Playback only starts when you choose it. If further consent is needed, the app asks when you select the ad.</p>
+    <p>In versions with Ad privacy in Settings, the app also checks consent status at launch for players who have declared an eligible age. That check does not request an ad. When Google requires a way to change your choices, open Settings and select Ad privacy. In earlier versions, use Ad privacy in the Moonlight Shop.</p>
+    <p>When an ad is preloaded or watched, Google AdMob may process your IP address (which can indicate approximate location), app and ad interactions, diagnostics, and identifiers such as the app set ID to serve ads, analyze performance and prevent fraud. The app does not request Android advertising ID permission.</p>
+    <h2>5. Google Play Games</h2>
+    <p>From 0.53, Google Play Games automatically attempts to authenticate you at startup. Google may prompt you to create a profile if you do not have one. You can play solo without signing in.</p>
+    <p>Google processes your player ID, gamer name, avatar and other profile information to authenticate you and provide game services. Google stores profile details when you create or edit a profile and provides player information to the game during authentication. Google also collects analytics and diagnostics for reliability and quality. Data is transmitted over HTTPS.</p>
+    <p>Gomoku Under the Moon checks whether authentication succeeded. We do not send Play Games profile data to our match servers, save it in a separate account or use it for ads or matchmaking. Your game history and shop items do not sync to Play Games.</p>
+    <p>Your Play Games profile lets you manage visibility and delete game-specific data. Uninstalling the app does not automatically erase data held by Google. See the <a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a> and your <a href="https://myaccount.google.com/">Google Account settings</a>.</p>
+    <h2>6. Service providers and contact</h2>
+    <p>Cloudflare provides online game infrastructure. Google provides Play services and optional advertising and consent tools. Network processing may take place outside your country. For data access, deletion or questions from parents and guardians, email <a href="mailto:code404@gmail.com">code404@gmail.com</a>. Please do not include match credentials, passwords or identity documents.</p>
+    <p><a href="/moon-gomoku/">About Gomoku Under the Moon</a></p>
+  </article>
 
-  <h2>1. 오프라인 플레이와 기기 저장</h2>
-  <p>앱은 회원가입을 요구하지 않습니다. 혼자 두기 기록, 설정, 대국 점수, 상점 포인트와 소장품은 기기에 저장됩니다. 앱 데이터 삭제 또는 앱 제거로 기기 저장 데이터를 지울 수 있습니다.</p>
+  <article id="ja" lang="ja">
+    <h1>月下の五目並べ プライバシーポリシー</h1>
+    <p class="meta">Android · バージョン0.51から適用 · 0.62の通算成績の保存とリワード広告の事前読み込みを含みます</p>
+    <h2>1. オフラインプレイと端末への保存</h2>
+    <p>会員登録は不要です。一人での対局記録、設定、対局スコア、ショップのポイント、所持アイテムは端末に保存されます。アプリのデータを消去するか、アプリをアンインストールすると、端末の保存データを削除できます。</p>
+    <h2>2. オンライン対局</h2>
+    <p>0.54以降、友達対戦と公開マッチングは満14歳以上の方が利用できます。0.53以前は満18歳以上が対象です。Google Playから共有された年齢層と保護者の承認状況は、オンライン対局の参加資格の確認にのみ使用します。広告には使用しません。保護者の承認が保留中または拒否された場合や、必須の年齢確認が完了していない場合は参加を制限します。</p>
+    <p>ニックネーム対応版では、オンラインモードを選ぶと満14歳以上であることを確認したことになる旨を画面に表示します。Playから年齢層が提供されない場合や、年齢層が14歳の境界をまたぐ場合は、年齢情報の共有が任意の場合に限り、この選択と過去の回答を使用します。14歳未満と判定された場合や照会に失敗した場合は参加を制限します。旧バージョンでは自己申告が認められる場合に満年齢を尋ねることがあります。</p>
+    <p>月明かりの店では、年齢層が未申告の場合、広告の視聴前に年齢を尋ねます。0.54以降、回答は端末上で14歳未満、14～15歳、16～17歳、18歳以上の4区分に分け、オンライン対局と広告の保護設定に使用します。正確な年齢は保存も送信もしません。アプリのデータを消去すると年齢層も削除されます。</p>
+    <p>公開対局では、マッチングの希望、対局の進行状況、接続に必要なランダムなインストールIDと着席用の認証情報、ネットワークのIPアドレスを処理します。参加時にGoogle Play Integrityでインストールと端末の完全性を確認します。サーバーはインストールIDのハッシュ値をマッチング、再接続、リクエスト制限、通報、ブロックに使用します。対局相手には着手と対局状況が表示されます。ニックネーム非対応の旧版では、公開対局ごとに別名を生成します。</p>
+    <p>ニックネーム対応版は、無作為に生成したニックネーム番号と最近の戦績を端末に保存します。設定から新しいニックネームを無作為に選び直せます。友達の対局室の作成・参加、公開マッチングの申請、再戦の申請・承諾時に、この番号と同じモードで結果が確定した直近最大10局の勝ち・引き分け・負けの合計をサーバーに送信します。公開対局の戦績にはボット戦も含みます。この情報は待機列または対局室の情報とともに処理され、接続中の相手に表示されます。相手のアプリが相手の選択した言語でニックネームを表示するため、自分の言語設定を送信する必要はありません。</p>
+    <p>0.62以降、公開対局と友達対戦の通算勝敗と引き分けは端末にのみ保存します。戦績や勝利報酬の二重計上を防ぐため、部屋コードのハッシュ値、ラウンド、部屋の有効期限を端末に保存します。</p>
+    <p>両者が対応版を使用している場合、対局中に5種類の定型絵文字を送受信できます。サーバーは各席の最後の絵文字番号、送信時刻、ラウンドをメモリ上で処理し、最長3秒間相手に配信します。絵文字の履歴は保存しません。</p>
+    <p>0.52以降、ボットの難易度を決めるため、公開対局の直近最大10局の結果を端末に保存します。待機状況の照会時に選択された難易度を送信します。ボットが相手の場合はその旨を表示します。</p>
+    <p>友達対戦では招待コードで部屋を検索します。サーバーは部屋コード、着席用認証情報のハッシュ値、着手、対局状況、リクエスト制限用のIPアドレスを処理します。通報時には部屋の識別情報、席を区別するハッシュ値、選択した理由を記録します。部屋をブロックすると閉室します。チャット、自由記述のプロフィール、写真や音声の共有機能はありません。</p>
+    <h2>3. 保管と削除</h2>
+    <p>公開マッチングの待機リクエストは約90秒、対局の割り当てを受け取る期限は約30秒です。対局室のデータは標準で2時間保持します。サーバーではリクエスト制限の記録を最後に許可したリクエストから約5分間、対局の通報を30日間、公開対局のブロックを180日間保持します。</p>
+    <p>オンライン画面でデータを削除すると、端末のオンラインID、対局の接続情報、ニックネーム、公開対局と友達対戦の最近の戦績と通算成績、重複確認記録を初期化します。対局スコアとショップの残高は維持されます。サーバーの記録は各保管期限に従って削除します。</p>
+    <h2>4. 任意のリワード広告</h2>
+    <p>0.54以降、満14歳以上の方は希望に応じてリワード広告を視聴できます。年齢層の自己申告前や14歳未満の場合は広告をリクエストしません。0.53以前は満18歳以上と自己申告した方にのみ提供します。</p>
+    <p>申告した年齢層に応じた保護設定をGoogleの広告サービスに送信します。14～17歳は広告のパーソナライズを無効にし、14～15歳は同意年齢未満の保護設定、16～17歳は青少年向けの保護設定を適用します。年齢にかかわらず全年齢向けの広告のみをリクエストします。必要な同意手続きが完了できなければ広告をリクエストしません。</p>
+    <p>0.62以降、広告を利用できる方が月明かりの店を開いたときや年齢確認を終えたときに、Googleの同意状態を確認します。許可されている場合は視聴ボタンを押す前に広告を1件読み込むことがあります。自分で視聴を選んだときだけ再生されます。追加の同意が必要な場合は広告を選んだときに手続きを行います。</p>
+    <p>設定に「広告のプライバシー」があるバージョンでは、対象年齢を申告済みの方について起動時にも同意状態を確認します。この確認だけでは広告をリクエストしません。Googleが同意の変更手段を必要と判断した場合は、設定の「広告のプライバシー」で管理できます。旧版では月明かりの店の同名の項目を使用してください。</p>
+    <p>広告の事前読み込みや視聴時に、Google AdMobは広告配信、分析、不正防止のため、IPアドレス（おおよその位置の推定に使用される場合があります）、アプリや広告の操作情報、診断情報、アプリセットIDなどの識別子を処理する場合があります。このアプリはAndroidの広告ID権限を要求しません。</p>
+    <h2>5. Google Play ゲーム</h2>
+    <p>0.53以降、ゲームの起動時にGoogle Play ゲームが自動でプレーヤーの認証を試みます。プロフィールがない場合はGoogleが作成を案内することがあります。認証せずに一人で遊ぶこともできます。</p>
+    <p>Googleは認証とゲームサービスの提供のため、プレーヤーID、ゲーマー名、アバターなどのプロフィール情報を処理します。作成・変更した内容はGoogleに保存され、認証時にゲームへプレーヤー情報が提供されます。Googleは安定性と品質向上のため分析情報と診断情報も収集します。通信にはHTTPSを使用します。</p>
+    <p>月下の五目並べは認証の成否を確認します。Play ゲームのプロフィール情報を独自の対局サーバーへ送信したり、別アカウントに保存したり、広告やマッチングに使用したりしません。対局記録とショップの所持品はPlay ゲームには同期されません。</p>
+    <p>Play ゲームのプロフィールからゲーム別のデータ削除と公開範囲を管理できます。アプリを削除してもGoogleの保管情報は自動的には消去されません。詳しくは<a href="https://policies.google.com/privacy?hl=ja">Google プライバシーポリシー</a>と<a href="https://myaccount.google.com/">Google アカウント設定</a>をご覧ください。</p>
+    <h2>6. サービス提供者とお問い合わせ</h2>
+    <p>Cloudflareはオンライン対局のインフラを、GoogleはPlayサービスと任意の広告・同意機能を提供します。ネットワーク経由で居住国以外の国でデータが処理されることがあります。データの開示・削除のご依頼や保護者の方からのお問い合わせは<a href="mailto:code404@gmail.com">code404@gmail.com</a>までお送りください。対局の認証情報、パスワード、身分証明書は添付しないでください。</p>
+    <p><a href="/moon-gomoku/">月下の五目並べについて</a></p>
+  </article>
 
-  <h2>2. 온라인 대국</h2>
-  <p>0.54부터 친구 대전과 공개 매칭은 만 14세 이상이 이용할 수 있습니다. 0.53까지는 만 18세부터 이용할 수 있습니다. Google Play가 공유한 연령대와 보호자 승인 상태는 온라인 대국 입장 확인에만 사용합니다. 광고에는 사용하지 않습니다. 보호자 승인이 대기 중이거나 거절된 경우 또는 필수 연령 확인을 마치지 못한 경우 입장을 제한합니다.</p>
-  <p>닉네임을 지원하는 앱은 온라인 모드를 선택할 때 만 14세 이상임을 확인한다는 안내를 표시합니다. Play 연령대가 없거나 만 14세 기준에 걸치는 경우에는 연령 정보 공유가 필수가 아닐 때만 이 선택과 기존 응답을 이용합니다. 만 14세 미만으로 확인되거나 조회가 실패하면 입장을 제한합니다. 이전 앱은 직접 확인이 허용된 경우 만 나이를 물을 수 있습니다. 문샵에서는 이용자가 직접 입력한 연령대가 없으면 광고를 보기 전에 나이를 묻습니다. 0.54부터 직접 입력한 나이는 기기에서 만 14세 미만, 만 14~15세, 만 16~17세, 만 18세 이상의 네 구간으로 구분해 온라인 대국과 광고 보호 설정에 사용합니다. 정확한 나이는 저장하거나 전송하지 않습니다. 기기에 저장한 연령대는 앱 데이터를 삭제하면 지워집니다.</p>
-  <p>공개 대국은 매칭 선호, 대국 진행 정보, 접속에 필요한 임의의 설치 식별자·좌석 인증값과 네트워크 IP를 처리합니다. 입장 시 Google Play Integrity를 사용해 설치와 기기의 무결성을 확인합니다. 서버는 설치 식별자의 해시로 매칭, 재접속, 요청 제한, 신고와 차단을 처리합니다. 사람 상대에게는 착수와 대국 상태가 표시됩니다. 닉네임 기능을 지원하지 않는 이전 버전에서는 공개 대국마다 생성된 별명을 사용합니다.</p>
-  <p>닉네임 기능이 있는 앱은 임의로 생성한 닉네임 번호와 최근 전적을 기기에 저장합니다. 설정에서 새 닉네임을 무작위로 받을 수 있습니다. 친구방을 만들거나 참여할 때, 공개 매칭을 신청할 때, 재대결을 요청하거나 수락할 때 서버에 이 번호와 해당 모드에서 결과를 확인한 최근 10판 이내의 승·무·패 합계를 보냅니다. 공개 전적에는 봇 대국이 포함됩니다. 이 정보는 대기열 또는 대국방 정보와 함께 처리되며 연결된 상대에게 표시됩니다. 상대의 앱에서 선택한 언어로 닉네임을 표시하기 위해 언어 설정을 전송할 필요는 없습니다.</p>
-  <p>0.62부터 공개 대국과 친구 대전의 누적 승·패·무를 기기에만 저장합니다. 전적과 승리 보상의 중복 처리를 막기 위해 방 코드의 해시와 라운드, 방 만료 시각을 기기에 저장합니다.</p>
-  <p>두 사람이 지원 버전으로 대국하는 동안 정해진 이모지 5종을 주고받을 수 있습니다. 서버는 좌석별로 마지막 이모지 번호와 보낸 시각, 라운드를 메모리에서 처리하고 최대 3초 동안 상대에게 전달합니다. 이모지 대화 내역은 저장하지 않습니다.</p>
-  <p>0.52부터 앱은 봇 난이도를 고르기 위해 최근 공개 대국 결과를 최대 10판까지 기기에 저장합니다. 대기 조회에는 선택된 난이도를 보냅니다. 봇 대국에는 상대가 봇임을 표시합니다.</p>
-  <p>친구 대전은 초대 코드로 방을 찾습니다. 서버는 방 코드, 좌석 인증값의 해시, 착수 및 대국 상태와 요청 제한을 위한 네트워크 IP를 처리합니다. 신고 시 방 식별 정보, 좌석을 구분하는 해시와 선택한 신고 사유가 기록됩니다. 방 차단은 해당 방을 닫습니다. 채팅, 자유 입력 프로필, 사진·음성 공유 기능은 없습니다.</p>
+  <article id="zh-Hans" lang="zh-Hans">
+    <h1>月下五子棋隐私政策</h1>
+    <p class="meta">Android · 自 0.51 版起适用 · 包含 0.62 版新增的累计战绩存储和激励广告预加载功能</p>
+    <h2>1. 离线游戏与本地存储</h2>
+    <p>无需注册即可使用本应用。单机对局记录、设置、对局分数、商店积分和已拥有的物品均保存在设备上。清除应用数据或卸载应用即可删除本地数据。</p>
+    <h2>2. 在线对局</h2>
+    <p>从 0.54 版起，好友对战和公开匹配仅向年满 14 周岁的玩家开放。0.53 及更早版本要求年满 18 周岁。Google Play 分享的年龄段和监护人批准状态仅用于核实在线对局资格，不用于广告。如果监护人尚未批准、已拒绝或必要的年龄验证未完成，系统会限制玩家进入对局。</p>
+    <p>支持昵称的版本会提示，选择在线模式即确认你已满 14 周岁。如果 Play 未提供年龄段，或年龄段横跨 14 周岁这一界限，只有在无需强制分享年龄信息时，应用才会依据这次选择和之前的回答判断资格。若查询失败或确认未满 14 周岁，系统会限制进入。旧版本可能在允许自行申报时询问你的周岁年龄。</p>
+    <p>如果你尚未自行申报年龄段，月光商店会在播放广告前询问年龄。从 0.54 版起，应用在设备上将你填写的年龄分为未满 14 岁、14 至 15 岁、16 至 17 岁、18 岁及以上四组，用于在线对局及广告保护设置。应用不保存或发送确切年龄。清除应用数据后，年龄段也会被删除。</p>
+    <p>公开对局会处理匹配偏好、对局进度、连接所需的随机安装标识符和席位凭证，以及网络 IP 地址。进入对局时通过 Google Play Integrity 检查安装和设备的完整性。服务器使用安装标识符的哈希值进行匹配、重连、请求限流、举报和屏蔽处理。真人对手可以看到落子和对局状态。不支持昵称的旧版本会为每局公开对局生成一个别名。</p>
+    <p>支持昵称的版本将随机生成的昵称编号和近期战绩保存在设备上。你可在设置中随机更换昵称。创建或加入好友房间、申请公开匹配、发出或接受再战邀请时，应用会将该编号及相同模式下最近最多 10 局已确认结果的胜、平、负场次合计发送给服务器。公开战绩包括与机器人的对局。这些信息与队列或房间数据一同处理，并向已连接的对手显示。对手的应用会以其选择的语言显示昵称，无需传送你的语言设置。</p>
+    <p>从 0.62 版起，公开对局和好友对战的累计胜、负、平场次仅保存在设备上。为避免重复记录战绩或发放胜利奖励，设备还会保存房间代码的哈希值、回合编号以及房间过期时间。</p>
+    <p>当双方都使用支持此功能的版本时，可在对局中互发 5 种预设表情。服务器在内存中处理每个席位最后发送的表情编号、发送时间和回合编号，在最长 3 秒内向对手传送，不保存表情历史记录。</p>
+    <p>从 0.52 版起，应用在设备上保留最近最多 10 局公开对局的结果，以选择机器人的难度。查询排队状态时会发送选定的难度。对手是机器人时会明确显示。</p>
+    <p>好友对战通过邀请码查找房间。服务器会处理房间代码、席位凭证的哈希值、落子、对局状态，以及用于请求限流的 IP 地址。举报时记录房间标识、区分席位的哈希值和所选原因。屏蔽房间会将其关闭。应用不提供聊天、自定义文本个人资料、照片或语音分享功能。</p>
+    <h2>3. 保留与删除</h2>
+    <p>公开排队请求的有效期约为 90 秒，领取匹配结果的时限约为 30 秒。房间数据默认保留 2 小时。服务器的请求限流记录自上次允许的请求起保留约 5 分钟，对局举报保留 30 天，公开对局屏蔽记录保留 180 天。</p>
+    <p>在在线对局界面删除数据后，设备上的在线标识符、对局连接信息、昵称、公开和好友对局的近期与累计战绩，以及防重复记录都会重置。对局分数和商店余额将保留。服务器记录按各自的保留期限删除。</p>
+    <h2>4. 自愿观看的激励广告</h2>
+    <p>从 0.54 版起，年满 14 周岁的玩家可自行选择观看激励广告。自行申报年龄段之前，或未满 14 周岁时，应用不会请求广告。0.53 及更早版本仅向自行申报已满 18 周岁的玩家提供此功能。</p>
+    <p>应用根据你自行申报的年龄段向 Google 广告服务传递保护设置。14 至 17 岁的玩家不接收个性化广告。14 至 15 岁适用低于同意年龄的保护设置，16 至 17 岁适用青少年保护设置。所有年龄段均仅请求适合所有年龄的广告。若无法完成必要的同意流程，应用不会请求广告。</p>
+    <p>从 0.62 版起，符合条件的玩家打开月光商店或完成年龄确认时，应用会检查 Google 的同意状态。在允许请求广告的情况下，应用可能会在你点击观看按钮前预加载一条广告。只有你主动选择观看时才会播放。如需进一步征得同意，应用会在你选择广告时询问。</p>
+    <p>在设置中提供“广告隐私”的版本还会在启动时为已申报符合条件年龄的玩家检查同意状态。此项检查本身不会请求广告。当 Google 要求提供更改同意选项的入口时，可在设置中选择“广告隐私”进行管理。旧版本请使用月光商店中的同名选项。</p>
+    <p>预加载或观看广告时，Google AdMob 可能会处理 IP 地址（可用于推断大致位置）、应用和广告互动、诊断信息及应用集 ID 等标识符，用于广告投放、分析和防范欺诈。本应用不申请 Android 广告 ID 权限。</p>
+    <h2>5. Google Play 游戏</h2>
+    <p>从 0.53 版起，Google Play 游戏会在启动游戏时自动尝试验证玩家身份。如果你没有玩家资料，Google 可能会提示你创建。无需通过验证即可进行单机游戏。</p>
+    <p>Google 会处理玩家 ID、玩家名称、头像等资料，以验证身份并提供游戏服务。创建或修改资料时，相关信息会保存在 Google，验证身份时游戏会收到玩家信息。Google 还收集分析和诊断信息以改善稳定性与质量。数据通过 HTTPS 传输。</p>
+    <p>月下五子棋会检查身份验证是否成功。应用不会将 Play 游戏资料传至自己的对局服务器，也不会存入单独的账号或用于广告及匹配。对局记录和商店物品不会同步到 Play 游戏。</p>
+    <p>你可以通过 Play 游戏个人资料管理可见范围并删除特定游戏的数据。卸载应用不会自动删除 Google 保存的信息。详情请参阅 <a href="https://policies.google.com/privacy?hl=zh-CN">Google 隐私权政策</a>和 <a href="https://myaccount.google.com/">Google 账号设置</a>。</p>
+    <h2>6. 服务提供商与联系方式</h2>
+    <p>Cloudflare 提供在线对局基础设施，Google 提供 Play 服务以及可选的广告和同意管理功能。网络处理可能涉及在你所在国家或地区之外处理数据。如需查阅或删除数据，或监护人有任何疑问，请联系 <a href="mailto:code404@gmail.com">code404@gmail.com</a>。请勿附上对局凭证、密码或身份证件。</p>
+    <p><a href="/moon-gomoku/">月下五子棋游戏介绍</a></p>
+  </article>
 
-  <h2>3. 보관과 삭제</h2>
-  <p>공개 대기 요청은 약 90초, 배정 수령 기한은 약 30초입니다. 대국방 데이터의 기본 보관 기간은 2시간입니다. 서버의 요청 속도 제한 기록은 마지막 허용 요청 후 약 5분, 대국 신고는 30일, 공개 대국 차단은 180일 동안 유지됩니다. 온라인 화면에서 데이터 삭제를 실행하면 기기의 온라인 식별자, 대국 접속 정보, 닉네임과 공개·친구 대전의 최근 전적과 누적 전적, 중복 확인 기록이 초기화됩니다. 대국 점수와 상점 잔액은 유지됩니다. 서버 기록은 각 만료 기준에 따라 삭제됩니다.</p>
+  <article id="zh-Hant" lang="zh-Hant">
+    <h1>月下五子棋隱私權政策</h1>
+    <p class="meta">Android · 自 0.51 版起適用 · 包含 0.62 版新增的累計戰績儲存和獎勵廣告預先載入功能</p>
+    <h2>1. 離線遊戲與裝置儲存</h2>
+    <p>不必註冊就能使用本應用程式。單機對局紀錄、設定、對局分數、商店點數及已擁有的物品都儲存在裝置上。清除應用程式資料或解除安裝即可刪除裝置上的資料。</p>
+    <h2>2. 線上對局</h2>
+    <p>從 0.54 版起，好友對戰和公開配對僅開放給年滿 14 歲的玩家。0.53 及更早版本要求年滿 18 歲。Google Play 分享的年齡層和家長核准狀態僅用於確認線上對局資格，不用於廣告。若家長尚未核准、已拒絕，或必要的年齡驗證尚未完成，系統會限制玩家進入對局。</p>
+    <p>支援暱稱的版本會提示，選擇線上模式即表示你確認已滿 14 歲。如果 Play 未提供年齡層，或年齡層橫跨 14 歲的門檻，只有在不強制分享年齡資訊時，應用程式才會依據這次選擇和之前的回答判斷資格。若查詢失敗或確認未滿 14 歲，系統會限制進入。舊版本可能在允許自行申報時詢問你的實足年齡。</p>
+    <p>如果你還沒自行申報年齡層，月光商店會在播放廣告前詢問年齡。從 0.54 版起，應用程式在裝置上將你填寫的年齡分為未滿 14 歲、14 至 15 歲、16 至 17 歲、18 歲以上四組，用於線上對局和廣告保護設定。應用程式不會儲存或傳送確切年齡。清除應用程式資料後，年齡層也會刪除。</p>
+    <p>公開對局會處理配對偏好、對局進度、連線所需的隨機安裝識別碼和席位憑證，以及網路 IP 位址。進入對局時透過 Google Play Integrity 檢查安裝和裝置的完整性。伺服器使用安裝識別碼的雜湊值進行配對、重新連線、要求頻率限制、檢舉和封鎖處理。真人對手可以看到落子和對局狀態。不支援暱稱的舊版本會為每局公開對局產生一個別名。</p>
+    <p>支援暱稱的版本會將隨機產生的暱稱編號和近期戰績儲存在裝置上。你可在設定中隨機更換暱稱。建立或加入好友房間、申請公開配對、發出或接受再戰邀請時，應用程式會將該編號及相同模式下最近最多 10 局已確認結果的勝、和、敗場次合計傳送給伺服器。公開戰績包含與機器人的對局。這些資訊和佇列或房間資料一併處理，並顯示給已連線的對手。對手的應用程式會以其選擇的語言顯示暱稱，不必傳送你的語言設定。</p>
+    <p>從 0.62 版起，公開對局和好友對戰的累計勝、敗、和局場次僅儲存在裝置上。為避免重複記錄戰績或發放勝利獎勵，裝置還會儲存房間代碼的雜湊值、回合編號及房間到期時間。</p>
+    <p>雙方都使用支援此功能的版本時，可在對局中互傳 5 種預設表情符號。伺服器在記憶體中處理每個席位最後傳送的表情編號、傳送時間和回合編號，在最長 3 秒內傳送給對手，不保留表情歷程。</p>
+    <p>從 0.52 版起，應用程式在裝置上保留最近最多 10 局公開對局的結果，用來選擇機器人的難度。查詢等候狀態時會傳送選定的難度。對手是機器人時會明確顯示。</p>
+    <p>好友對戰透過邀請碼尋找房間。伺服器會處理房間代碼、席位憑證的雜湊值、落子、對局狀態，以及用來限制要求頻率的 IP 位址。檢舉時會記錄房間識別資訊、區分席位的雜湊值和所選原因。封鎖房間會將其關閉。應用程式不提供聊天、自由輸入文字的個人資料、相片或語音分享功能。</p>
+    <h2>3. 保留與刪除</h2>
+    <p>公開配對的等候要求有效期約為 90 秒，領取配對結果的時限約為 30 秒。房間資料預設保留 2 小時。伺服器的要求頻率限制紀錄自上次允許的要求起保留約 5 分鐘，對局檢舉保留 30 天，公開對局封鎖紀錄保留 180 天。</p>
+    <p>在線上對局畫面刪除資料後，裝置上的線上識別碼、對局連線資訊、暱稱、公開和好友對局的近期與累計戰績，以及防止重複計算的紀錄都會重設。對局分數和商店餘額會保留。伺服器紀錄依各自的保留期限刪除。</p>
+    <h2>4. 自願觀看的獎勵廣告</h2>
+    <p>從 0.54 版起，年滿 14 歲的玩家可自行選擇觀看獎勵廣告。自行申報年齡層之前，或未滿 14 歲時，應用程式不會要求廣告。0.53 及更早版本僅向自行申報已滿 18 歲的玩家提供這項功能。</p>
+    <p>應用程式依據你自行申報的年齡層向 Google 廣告服務傳遞保護設定。14 至 17 歲的玩家不會收到個人化廣告。14 至 15 歲適用未達同意年齡的保護設定，16 至 17 歲適用青少年保護設定。各年齡層都只會要求適合所有年齡的廣告。若無法完成必要的同意程序，應用程式不會要求廣告。</p>
+    <p>從 0.62 版起，符合資格的玩家開啟月光商店或完成年齡確認時，應用程式會檢查 Google 的同意狀態。在允許要求廣告的情況下，應用程式可能會在你點選觀看按鈕前預先載入一則廣告。只有你主動選擇觀看時才會播放。如需進一步徵得同意，應用程式會在你選擇廣告時詢問。</p>
+    <p>在設定中提供「廣告隱私」的版本還會在啟動時為已申報符合資格年齡的玩家檢查同意狀態。這項檢查本身不會要求廣告。當 Google 要求提供變更同意選項的入口時，可在設定中選擇「廣告隱私」進行管理。舊版本請使用月光商店中的同名選項。</p>
+    <p>預先載入或觀看廣告時，Google AdMob 可能會處理 IP 位址（可用來推估大略位置）、應用程式和廣告互動、診斷資訊及應用程式組合 ID 等識別碼，用於廣告放送、分析與防範詐欺。本應用程式不會要求 Android 廣告 ID 權限。</p>
+    <h2>5. Google Play 遊戲</h2>
+    <p>從 0.53 版起，Google Play 遊戲會在啟動遊戲時自動嘗試驗證玩家身分。如果你沒有玩家個人資料，Google 可能會提示你建立。未通過驗證也能進行單機遊戲。</p>
+    <p>Google 會處理玩家 ID、玩家名稱、虛擬人偶等個人資料，以驗證身分並提供遊戲服務。建立或修改個人資料時，相關資訊會儲存在 Google，驗證身分時遊戲會收到玩家資訊。Google 也會收集分析和診斷資訊以改善穩定性與品質。資料透過 HTTPS 傳輸。</p>
+    <p>月下五子棋會檢查身分驗證是否成功。應用程式不會將 Play 遊戲個人資料傳到自己的對局伺服器，也不會存入獨立帳戶或用於廣告及配對。對局紀錄和商店物品不會同步到 Play 遊戲。</p>
+    <p>你可以透過 Play 遊戲個人資料管理公開範圍並刪除特定遊戲的資料。解除安裝應用程式不會自動刪除 Google 儲存的資訊。詳情請參閱 <a href="https://policies.google.com/privacy?hl=zh-TW">Google 隱私權政策</a>和 <a href="https://myaccount.google.com/">Google 帳戶設定</a>。</p>
+    <h2>6. 服務提供者和聯絡方式</h2>
+    <p>Cloudflare 提供線上對局基礎架構，Google 提供 Play 服務及選用的廣告和同意管理功能。網路處理可能涉及在你所在國家或地區以外處理資料。如需查閱或刪除資料，或家長及監護人有任何疑問，請聯絡 <a href="mailto:code404@gmail.com">code404@gmail.com</a>。請勿附上對局憑證、密碼或身分證件。</p>
+    <p><a href="/moon-gomoku/">月下五子棋遊戲介紹</a></p>
+  </article>
 
-  <h2>4. 선택형 보상 광고</h2>
-  <p>0.54부터 보상 광고는 만 14세 이상이 선택해서 볼 수 있습니다. 연령대를 직접 확인하기 전이나 만 14세 미만인 경우 광고를 요청하지 않습니다. 0.53까지는 만 18세 이상으로 직접 응답한 경우에만 제공합니다.</p>
-  <p>직접 입력한 연령대에 맞춰 Google 광고 서비스에 보호 설정을 전달합니다. 만 14~17세는 개인 맞춤 광고를 끄고, 만 14~15세에는 동의 연령 미만 보호 설정을, 만 16~17세에는 청소년 보호 설정을 적용합니다. 모든 연령에서 전체 이용가 광고만 요청합니다. 필요한 동의 절차를 완료할 수 없으면 광고를 요청하지 않습니다.</p>
-  <p>0.62부터 광고를 이용할 수 있는 사용자가 문샵을 열거나 연령 확인을 마치면 Google의 동의 상태를 확인합니다. 광고 요청이 허용되면 시청 버튼을 누르기 전에 광고 한 편을 미리 불러올 수 있습니다. 광고는 직접 시청을 선택해야 재생됩니다. 추가 동의가 필요하면 광고를 선택할 때 동의 절차를 진행합니다. 해당하는 경우 문샵의 광고 개인정보 메뉴에서 동의를 관리할 수 있습니다.</p>
-  <p>광고를 미리 불러오거나 시청할 때 Google AdMob이 IP(대략적 위치 추정에 사용될 수 있음), 앱·광고 상호작용, 진단 정보, 앱 세트 등 식별자를 광고 제공, 분석, 부정 이용 방지에 처리할 수 있습니다. 이 앱은 Android 광고 ID 권한을 요청하지 않습니다.</p>
+  <article id="ko" lang="ko">
+    <h1>달아래 오목 개인정보처리방침</h1>
+    <p class="meta">Gomoku Under the Moon · Android<br>0.51부터 적용 · 0.62의 누적 전적 저장과 보상 광고 미리 불러오기 반영</p>
 
-  <h2>5. Google Play 게임즈</h2>
-  <p>0.53부터 게임을 시작하면 Google Play 게임즈가 자동으로 플레이어 인증을 시도합니다. 프로필이 없으면 Google에서 생성을 안내할 수 있습니다. 인증하지 않아도 혼자 두기를 이용할 수 있습니다.</p>
-  <p>Google은 인증과 게임 서비스 제공을 위해 플레이어 ID, 게이머 이름, 아바타 등 프로필 정보를 처리합니다. 프로필을 만들거나 변경할 때 관련 정보가 Google에 저장되며, 인증 시 게임에 플레이어 정보가 제공됩니다. Google은 서비스 안정성과 품질 개선을 위한 분석·진단 정보도 수집합니다. 전송에는 HTTPS를 사용합니다.</p>
-  <p>달아래 오목은 인증 성공 여부를 확인합니다. 앱은 Play 게임즈 프로필 정보를 자체 대국 서버에 전송하거나 별도 계정에 저장하지 않으며, 광고나 매칭에 사용하지 않습니다. 앱의 대국 기록과 문샵 소장품은 Play 게임즈에 동기화되지 않습니다.</p>
-  <p>Play 게임즈 프로필에서 게임별 데이터 삭제와 공개 범위를 관리할 수 있습니다. Google이 보관하는 정보는 앱을 삭제해도 자동으로 지워지지 않습니다. 자세한 내용은 <a href="https://policies.google.com/privacy?hl=ko">Google 개인정보처리방침</a>과 <a href="https://myaccount.google.com/">Google 계정 설정</a>에서 확인할 수 있습니다.</p>
+    <h2>1. 오프라인 플레이와 기기 저장</h2>
+    <p>앱은 회원가입을 요구하지 않습니다. 혼자 두기 기록, 설정, 대국 점수, 달빛 상점 포인트와 소장품은 기기에 저장됩니다. 앱 데이터 삭제 또는 앱 제거로 기기 저장 데이터를 지울 수 있습니다.</p>
 
-  <h2>6. 서비스 제공업체와 문의</h2>
-  <p>Cloudflare는 온라인 대국 인프라를 제공하고 Google은 Play 서비스와 선택형 광고·동의 기능을 제공합니다. 네트워크 처리로 데이터가 이용자의 국가 밖에서 처리될 수 있습니다. 데이터 열람·삭제 또는 보호자 문의는 <a href="mailto:code404@gmail.com">code404@gmail.com</a>으로 보내 주세요. 대국 인증값, 비밀번호, 신분증은 메시지에 첨부하지 마세요.</p>
-  <p><a href="/moon-gomoku/">달아래 오목 게임 소개</a></p>
+    <h2>2. 온라인 대국</h2>
+    <p>0.54부터 친구 대전과 공개 매칭은 만 14세 이상이 이용할 수 있습니다. 0.53까지는 만 18세부터 이용할 수 있습니다. Google Play가 공유한 연령대와 보호자 승인 상태는 온라인 대국 입장 확인에만 사용합니다. 광고에는 사용하지 않습니다. 보호자 승인이 대기 중이거나 거절된 경우 또는 필수 연령 확인을 마치지 못한 경우 입장을 제한합니다.</p>
+    <p>닉네임을 지원하는 앱은 온라인 모드를 선택할 때 만 14세 이상임을 확인한다는 안내를 표시합니다. Play 연령대가 없거나 만 14세 기준에 걸치는 경우에는 연령 정보 공유가 필수가 아닐 때만 이 선택과 기존 응답을 이용합니다. 만 14세 미만으로 확인되거나 조회가 실패하면 입장을 제한합니다. 이전 앱은 직접 확인이 허용된 경우 만 나이를 물을 수 있습니다. 달빛 상점에서는 이용자가 직접 입력한 연령대가 없으면 광고를 보기 전에 나이를 묻습니다. 0.54부터 직접 입력한 나이는 기기에서 만 14세 미만, 만 14~15세, 만 16~17세, 만 18세 이상의 네 구간으로 구분해 온라인 대국과 광고 보호 설정에 사용합니다. 정확한 나이는 저장하거나 전송하지 않습니다. 기기에 저장한 연령대는 앱 데이터를 삭제하면 지워집니다.</p>
+    <p>공개 대국은 매칭 선호, 대국 진행 정보, 접속에 필요한 임의의 설치 식별자·좌석 인증값과 네트워크 IP를 처리합니다. 입장 시 Google Play Integrity를 사용해 설치와 기기의 무결성을 확인합니다. 서버는 설치 식별자의 해시로 매칭, 재접속, 요청 제한, 신고와 차단을 처리합니다. 사람 상대에게는 착수와 대국 상태가 표시됩니다. 닉네임 기능을 지원하지 않는 이전 버전에서는 공개 대국마다 생성된 별명을 사용합니다.</p>
+    <p>닉네임 기능이 있는 앱은 임의로 생성한 닉네임 번호와 최근 전적을 기기에 저장합니다. 설정에서 새 닉네임을 무작위로 받을 수 있습니다. 친구방을 만들거나 참여할 때, 공개 매칭을 신청할 때, 재대결을 요청하거나 수락할 때 서버에 이 번호와 해당 모드에서 결과를 확인한 최근 10판 이내의 승·무·패 합계를 보냅니다. 공개 전적에는 봇 대국이 포함됩니다. 이 정보는 대기열 또는 대국방 정보와 함께 처리되며 연결된 상대에게 표시됩니다. 상대의 앱에서 선택한 언어로 닉네임을 표시하기 위해 언어 설정을 전송할 필요는 없습니다.</p>
+    <p>0.62부터 공개 대국과 친구 대전의 누적 승·패·무를 기기에만 저장합니다. 전적과 승리 보상의 중복 처리를 막기 위해 방 코드의 해시와 라운드, 방 만료 시각을 기기에 저장합니다.</p>
+    <p>두 사람이 지원 버전으로 대국하는 동안 정해진 이모지 5종을 주고받을 수 있습니다. 서버는 좌석별로 마지막 이모지 번호와 보낸 시각, 라운드를 메모리에서 처리하고 최대 3초 동안 상대에게 전달합니다. 이모지 대화 내역은 저장하지 않습니다.</p>
+    <p>0.52부터 앱은 봇 난이도를 고르기 위해 최근 공개 대국 결과를 최대 10판까지 기기에 저장합니다. 대기 조회에는 선택된 난이도를 보냅니다. 봇 대국에는 상대가 봇임을 표시합니다.</p>
+    <p>친구 대전은 초대 코드로 방을 찾습니다. 서버는 방 코드, 좌석 인증값의 해시, 착수 및 대국 상태와 요청 제한을 위한 네트워크 IP를 처리합니다. 신고 시 방 식별 정보, 좌석을 구분하는 해시와 선택한 신고 사유가 기록됩니다. 방 차단은 해당 방을 닫습니다. 채팅, 자유 입력 프로필, 사진·음성 공유 기능은 없습니다.</p>
+
+    <h2>3. 보관과 삭제</h2>
+    <p>공개 대기 요청은 약 90초, 배정 수령 기한은 약 30초입니다. 대국방 데이터의 기본 보관 기간은 2시간입니다. 서버의 요청 속도 제한 기록은 마지막 허용 요청 후 약 5분, 대국 신고는 30일, 공개 대국 차단은 180일 동안 유지됩니다. 온라인 화면에서 데이터 삭제를 실행하면 기기의 온라인 식별자, 대국 접속 정보, 닉네임, 공개·친구 대전의 최근 전적과 누적 전적, 중복 확인 기록이 초기화됩니다. 대국 점수와 상점 잔액은 유지됩니다. 서버 기록은 각 만료 기준에 따라 삭제됩니다.</p>
+
+    <h2>4. 선택형 보상 광고</h2>
+    <p>0.54부터 보상 광고는 만 14세 이상이 선택해서 볼 수 있습니다. 연령대를 직접 확인하기 전이나 만 14세 미만인 경우 광고를 요청하지 않습니다. 0.53까지는 만 18세 이상으로 직접 응답한 경우에만 제공합니다.</p>
+    <p>직접 입력한 연령대에 맞춰 Google 광고 서비스에 보호 설정을 전달합니다. 만 14~17세는 개인 맞춤 광고를 끄고, 만 14~15세에는 동의 연령 미만 보호 설정을, 만 16~17세에는 청소년 보호 설정을 적용합니다. 모든 연령에서 전체 이용가 광고만 요청합니다. 필요한 동의 절차를 완료할 수 없으면 광고를 요청하지 않습니다.</p>
+    <p>0.62부터 광고를 이용할 수 있는 사용자가 달빛 상점을 열거나 연령 확인을 마치면 Google의 동의 상태를 확인합니다. 광고 요청이 허용되면 시청 버튼을 누르기 전에 광고 한 편을 미리 불러올 수 있습니다. 광고는 직접 시청을 선택해야 재생됩니다. 추가 동의가 필요하면 광고를 선택할 때 동의 절차를 진행합니다.</p>
+    <p>설정에 ‘광고 개인정보’가 있는 버전은 광고 이용이 가능한 연령대를 직접 확인한 사용자의 동의 상태를 앱 시작 시에도 확인합니다. 이 확인만으로 광고를 요청하지 않습니다. Google이 동의 변경 메뉴가 필요하다고 판단하면 설정의 ‘광고 개인정보’에서 동의를 관리할 수 있습니다. 이전 버전은 달빛 상점에서 같은 메뉴를 이용할 수 있습니다.</p>
+    <p>광고를 미리 불러오거나 시청할 때 Google AdMob이 IP(대략적 위치 추정에 사용될 수 있음), 앱·광고 상호작용, 진단 정보, 앱 세트 등 식별자를 광고 제공, 분석, 부정 이용 방지에 처리할 수 있습니다. 이 앱은 Android 광고 ID 권한을 요청하지 않습니다.</p>
+
+    <h2>5. Google Play 게임즈</h2>
+    <p>0.53부터 게임을 시작하면 Google Play 게임즈가 자동으로 플레이어 인증을 시도합니다. 프로필이 없으면 Google에서 생성을 안내할 수 있습니다. 인증하지 않아도 혼자 두기를 이용할 수 있습니다.</p>
+    <p>Google은 인증과 게임 서비스 제공을 위해 플레이어 ID, 게이머 이름, 아바타 등 프로필 정보를 처리합니다. 프로필을 만들거나 변경할 때 관련 정보가 Google에 저장되며, 인증 시 게임에 플레이어 정보가 제공됩니다. Google은 서비스 안정성과 품질 개선을 위한 분석·진단 정보도 수집합니다. 전송에는 HTTPS를 사용합니다.</p>
+    <p>달아래 오목은 인증 성공 여부를 확인합니다. 앱은 Play 게임즈 프로필 정보를 자체 대국 서버에 전송하거나 별도 계정에 저장하지 않으며, 광고나 매칭에 사용하지 않습니다. 앱의 대국 기록과 달빛 상점 소장품은 Play 게임즈에 동기화되지 않습니다.</p>
+    <p>Play 게임즈 프로필에서 게임별 데이터 삭제와 공개 범위를 관리할 수 있습니다. Google이 보관하는 정보는 앱을 삭제해도 자동으로 지워지지 않습니다. 자세한 내용은 <a href="https://policies.google.com/privacy?hl=ko">Google 개인정보처리방침</a>과 <a href="https://myaccount.google.com/">Google 계정 설정</a>에서 확인할 수 있습니다.</p>
+
+    <h2>6. 서비스 제공업체와 문의</h2>
+    <p>Cloudflare는 온라인 대국 인프라를 제공하고 Google은 Play 서비스와 선택형 광고·동의 기능을 제공합니다. 네트워크 처리로 데이터가 이용자의 국가 밖에서 처리될 수 있습니다. 데이터 열람·삭제 또는 보호자 문의는 <a href="mailto:code404@gmail.com">code404@gmail.com</a>으로 보내 주세요. 대국 인증값, 비밀번호, 신분증은 메시지에 첨부하지 마세요.</p>
+    <p><a href="/moon-gomoku/">달아래 오목 게임 소개</a></p>
+  </article>
 </main>
+<script>
+  function syncLanguage() {
+    const article = document.getElementById(location.hash.slice(1)) || document.getElementById('ko')
+    document.documentElement.lang = article.lang
+    document.title = article.querySelector('h1').textContent
+    document.querySelectorAll('nav a').forEach(link => {
+      if (link.lang === article.lang) link.setAttribute('aria-current', 'page')
+      else link.removeAttribute('aria-current')
+    })
+  }
+  syncLanguage()
+  window.addEventListener('hashchange', syncLanguage)
+</script>
 </body>
 </html>

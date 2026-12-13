@@ -6,16 +6,52 @@
   <title>체크싹 개인정보처리방침 · CheckSsak Privacy Policy</title>
   <meta name="description" content="NUM404의 체크싹 Android 앱 개인정보처리방침 · Privacy Policy for the CheckSsak Android app by NUM404">
   <style>
-    :root { color-scheme: light dark; font: 1rem/1.7 system-ui, sans-serif; }
-    body { max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem; }
-    h1, h2 { line-height: 1.3; }
-    section + section { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid; }
+    :root {
+      color-scheme: light dark;
+      --paper: #f7f7f5;
+      --ink: #181b19;
+      --muted: #575d59;
+      --accent: #1e5641;
+      --line: rgba(24, 27, 25, 0.1);
+      font: 1rem/1.7 system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #131514;
+        --ink: #ededeb;
+        --muted: #a0a6a2;
+        --accent: #8ed0b2;
+        --line: rgba(237, 237, 235, 0.1);
+      }
+    }
+    body { max-width: 44rem; margin: 0 auto; padding: 32px 20px 64px; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 24px; font-size: 0.9375rem; }
+    a { color: var(--accent); text-underline-offset: 4px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    h1, h2 { font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; }
+    h1 { font-size: 1.75rem; margin: 0 0 12px; }
+    h2 { font-size: 1.25rem; margin: 28px 0 8px; }
+    p { margin: 0 0 12px; }
+    section + section { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); }
+    main:has(section:target) section:not(:target) { display: none; }
+    section:target { margin-top: 0; padding-top: 0; border-top: 0; scroll-margin-top: 8rem; }
   </style>
 </head>
 <body>
 <main>
-  <nav aria-label="언어 / Language"><a href="#ko" lang="ko">한국어</a> · <a href="#en" lang="en">English</a></nav>
-  <section id="ko" aria-labelledby="title-ko">
+  <nav aria-label="언어 / Language">
+    <a href="#ko" lang="ko">한국어</a>
+    <a href="#en" lang="en">English</a>
+    <a href="#ja" lang="ja">日本語</a>
+    <a href="#zh-Hans" lang="zh-Hans">简体中文</a>
+    <a href="#zh-Hant" lang="zh-Hant">繁體中文</a>
+    <a href="#vi" lang="vi">Tiếng Việt</a>
+    <a href="#th" lang="th">ภาษาไทย</a>
+  </nav>
+  <section id="ko" lang="ko" aria-labelledby="title-ko">
     <h1 id="title-ko">체크싹 개인정보처리방침</h1>
     <p>이 방침은 NUM404가 제공하는 체크싹(CheckSsak) Android 앱에 적용됩니다. 시행일은 2026년 11월 28일입니다.</p>
     <h2>기기에 저장되는 정보</h2>
@@ -42,6 +78,76 @@
     <h2>Deletion and contact</h2>
     <p>Records are kept on your device until deleted. You can delete tasks and diary entries in the app. Archiving a habit keeps its check-in history. Clearing the app’s storage in Android settings or uninstalling the app deletes records and photo copies. Original photos in your gallery are unaffected.</p>
     <p>For privacy questions or deletion requests, contact <a href="mailto:codenum404@gmail.com">codenum404@gmail.com</a>. If you contact NUM404 by email, the developer uses your email address and message to handle your inquiry.</p>
+  </section>
+  <section id="ja" lang="ja" aria-labelledby="title-ja">
+    <h1 id="title-ja">CheckSsak プライバシーポリシー</h1>
+    <p>本ポリシーは、NUM404が提供するAndroidアプリ「CheckSsak」に適用されます。施行日は2026年11月28日です。</p>
+    <h2>端末に保存される情報</h2>
+    <p>習慣、実践記録、タスク、気分、日記、週間ふりかえり、リマインダー設定は、アプリ専用のストレージに保存されます。写真を添付すると、Androidの写真選択ツールで選んだ写真だけにアクセスし、日記に表示するためのコピーを保存します。通知を許可すると、設定した習慣やタスクのリマインダーを表示します。</p>
+    <h2>情報の送信と保管</h2>
+    <p>CheckSsakではアプリのアカウントを作成しません。習慣、タスク、日記などの記録や添付写真は端末内に保管し、開発者、Google、その他の第三者へは送信しません。Androidは、ほかのアプリがアプリ専用ストレージにアクセスすることを制限しています。記録のデータベースと日記の写真は、アプリのクラウドバックアップや機種変更時のデータ移行の対象外です。</p>
+    <h2>Google AdMobの広告</h2>
+    <p>広告が有効なバージョンでは、記録画面にバナー広告が表示されることがあります。「たまご・芽ショップ」では、選択するとリワード広告を視聴できます。Google Mobile Ads SDKは、広告の配信と効果測定、分析、不正防止のために、IPアドレスとIPアドレスに基づくおおよその位置情報、アプリや広告の操作情報、クラッシュやパフォーマンスの情報、Androidの広告IDやアプリセットIDなどの識別子を収集し、Googleに送信する場合があります。データは送信時にTLSで暗号化されます。広告のパーソナライズは、同意の内容と設定によって異なります。</p>
+    <p>アプリはGoogleのUser Messaging Platform（UMP）を利用し、必要に応じて広告のプライバシー設定を表示して同意状況を処理します。記録画面のメニューに<strong>広告のプライバシー設定</strong>が表示されている場合は、そこからいつでも選択を変更できます。広告IDはAndroidの設定でリセットまたは削除できます。Googleが受け取ったデータの利用と保管については、<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleのサービスを利用するアプリのデータの取り扱い</a>と<a href="https://policies.google.com/privacy?hl=ja">Googleプライバシーポリシー</a>を参照してください。</p>
+    <h2>削除とお問い合わせ</h2>
+    <p>記録は削除されるまで端末に保存されます。タスクや日記はアプリ内で削除できます。習慣をアーカイブしても実践記録は残ります。Androidの設定でアプリのストレージを消去するか、アプリをアンインストールすると、記録と写真のコピーが削除されます。ギャラリーにある元の写真には影響しません。</p>
+    <p>プライバシーに関するお問い合わせや削除のご依頼は、<a href="mailto:codenum404@gmail.com">codenum404@gmail.com</a>までお送りください。メールでお問い合わせいただいた場合、NUM404は送信元のメールアドレスとメッセージを対応に使用します。</p>
+  </section>
+  <section id="zh-Hans" lang="zh-Hans" aria-labelledby="title-zh-Hans">
+    <h1 id="title-zh-Hans">CheckSsak 隐私政策</h1>
+    <p>本政策适用于 NUM404 提供的 CheckSsak Android 应用，自 2026 年 11 月 28 日起生效。</p>
+    <h2>保存在设备上的信息</h2>
+    <p>应用会将习惯、打卡记录、待办事项、心情、日记、每周回顾和提醒设置保存在应用专用存储空间中。添加照片时，应用只会访问您通过 Android 照片选择器选中的照片，并保存一份用于在日记中显示的副本。如果您授予通知权限，应用会用该权限显示您为习惯和待办事项设置的提醒。</p>
+    <h2>信息的传输和保留</h2>
+    <p>CheckSsak 不创建应用账号。您创建的习惯、待办事项、日记等记录和附加照片保留在设备上，不会发送给开发者、Google 或其他第三方。Android 会限制其他应用访问本应用的专用存储空间。记录数据库和日记照片不纳入应用的云备份或设备间迁移。</p>
+    <h2>Google AdMob 广告</h2>
+    <p>在启用广告的版本中，记录页面可能显示横幅广告，您也可以在蛋与嫩芽商店选择观看激励广告。为投放和衡量广告、进行分析和防范欺诈，Google Mobile Ads SDK 可能收集并向 Google 发送 IP 地址及基于 IP 地址的大致位置、与应用和广告的互动、崩溃及性能信息，以及 Android 广告 ID 和应用集 ID 等标识符。数据在传输时使用 TLS 加密。广告是否个性化取决于您的同意和设置。</p>
+    <p>应用通过 Google 的用户消息平台（UMP）在需要时显示广告隐私选项并处理您的同意状态。当记录页面的菜单显示<strong>广告隐私设置</strong>时，您可以随时在那里更改选择。您可以在 Android 设置中重置或删除广告 ID。如需了解 Google 如何使用和保留收到的数据，请参阅<a href="https://policies.google.com/technologies/partner-sites?hl=zh-CN">Google 如何使用来自采用其服务的应用的信息</a>和 <a href="https://policies.google.com/privacy?hl=zh-CN">Google 隐私政策</a>。</p>
+    <h2>删除和联系</h2>
+    <p>记录会保留在设备上，直到被删除。您可以在应用内删除待办事项和日记。归档习惯会保留以往的打卡记录。在 Android 设置中清除应用存储空间，或卸载应用，会删除记录和照片副本。相册中的原始照片不受影响。</p>
+    <p>如有隐私问题或提出删除请求，请发邮件至 <a href="mailto:codenum404@gmail.com">codenum404@gmail.com</a>。如果您通过电子邮件联系 NUM404，开发者会使用您的邮箱地址和邮件内容处理您的请求。</p>
+  </section>
+  <section id="zh-Hant" lang="zh-Hant" aria-labelledby="title-zh-Hant">
+    <h1 id="title-zh-Hant">CheckSsak 隱私權政策</h1>
+    <p>本政策適用於 NUM404 提供的 CheckSsak Android 應用程式，自 2026 年 11 月 28 日起生效。</p>
+    <h2>儲存在裝置上的資訊</h2>
+    <p>應用程式會將習慣、打卡紀錄、待辦事項、心情、日記、每週回顧及提醒設定儲存在應用程式的專用儲存空間中。附加相片時，應用程式只會存取您透過 Android 相片選擇工具選取的相片，並儲存一份副本供日記顯示。如果您授予通知權限，應用程式會使用該權限顯示您為習慣和待辦事項設定的提醒。</p>
+    <h2>資訊的傳輸與保留</h2>
+    <p>CheckSsak 不會建立應用程式帳戶。您建立的習慣、待辦事項、日記等紀錄和附加相片會保留在裝置上，不會傳送給開發者、Google 或其他第三方。Android 會限制其他應用程式存取本應用程式的專用儲存空間。紀錄資料庫和日記相片不納入應用程式的雲端備份或裝置間移轉。</p>
+    <h2>Google AdMob 廣告</h2>
+    <p>在啟用廣告的版本中，記錄畫面可能顯示橫幅廣告，您也可以在蛋與嫩芽商店選擇觀看獎勵廣告。為了放送廣告、評估廣告成效、進行分析及防範詐欺，Google Mobile Ads SDK 可能會收集 IP 位址、根據 IP 位址判斷的概略位置、與應用程式和廣告的互動、當機和效能資訊，以及 Android 廣告 ID、應用程式集 ID 等識別碼，並傳送給 Google。資料在傳輸時會使用 TLS 加密。廣告是否個人化取決於您的同意與設定。</p>
+    <p>應用程式使用 Google 的使用者訊息平台（UMP），在需要時顯示廣告隱私權選項並處理您的同意狀態。如果記錄畫面的選單顯示<strong>廣告隱私權設定</strong>，您可以隨時從該處變更選擇。您可以在 Android 設定中重設或刪除廣告 ID。如需瞭解 Google 如何使用及保留收到的資料，請參閱<a href="https://policies.google.com/technologies/partner-sites?hl=zh-TW">Google 如何使用採用其服務的應用程式所提供的資訊</a>及 <a href="https://policies.google.com/privacy?hl=zh-TW">Google 隱私權政策</a>。</p>
+    <h2>刪除與聯絡方式</h2>
+    <p>紀錄會保留在裝置上，直到遭到刪除。您可以在應用程式內刪除待辦事項和日記。封存習慣時，過往的打卡紀錄會保留。在 Android 設定中清除應用程式的儲存空間，或解除安裝應用程式，會刪除紀錄與相片副本。相簿中的原始相片不受影響。</p>
+    <p>如有隱私權問題或提出刪除請求，請寄信至 <a href="mailto:codenum404@gmail.com">codenum404@gmail.com</a>。如果您透過電子郵件與 NUM404 聯絡，開發者會使用您的電子郵件地址和來信內容處理您的詢問。</p>
+  </section>
+  <section id="vi" lang="vi" aria-labelledby="title-vi">
+    <h1 id="title-vi">Chính sách quyền riêng tư của CheckSsak</h1>
+    <p>Chính sách này áp dụng cho ứng dụng CheckSsak trên Android do NUM404 cung cấp và có hiệu lực từ ngày 28 tháng 11 năm 2026.</p>
+    <h2>Thông tin lưu trên thiết bị</h2>
+    <p>Ứng dụng lưu thói quen, các lần thực hiện, việc cần làm, tâm trạng, nhật ký, tổng kết tuần và cài đặt lời nhắc trong bộ nhớ riêng của ứng dụng. Khi bạn đính kèm ảnh, ứng dụng chỉ truy cập ảnh bạn chọn bằng trình chọn ảnh của Android và lưu một bản sao để hiển thị trong nhật ký. Nếu bạn cấp quyền thông báo, ứng dụng dùng quyền đó để hiển thị lời nhắc bạn đã đặt cho thói quen và việc cần làm.</p>
+    <h2>Truyền và lưu giữ thông tin</h2>
+    <p>CheckSsak không tạo tài khoản ứng dụng. Các thói quen, việc cần làm, nhật ký và những ghi chép khác do bạn tạo, cùng với ảnh đính kèm, được lưu trên thiết bị và không được gửi cho nhà phát triển, Google hay bên thứ ba khác. Android hạn chế các ứng dụng khác truy cập bộ nhớ riêng của CheckSsak. Cơ sở dữ liệu ghi chép và ảnh nhật ký không nằm trong dữ liệu sao lưu lên đám mây hoặc chuyển sang thiết bị khác của ứng dụng.</p>
+    <h2>Quảng cáo Google AdMob</h2>
+    <p>Ở các phiên bản có bật quảng cáo, màn hình Ghi chép có thể hiển thị quảng cáo biểu ngữ. Bạn cũng có thể chọn xem quảng cáo nhận thưởng trong Cửa hàng Trứng &amp; Mầm. Để phân phát và đo lường quảng cáo, phân tích và ngăn chặn gian lận, Google Mobile Ads SDK có thể thu thập và gửi cho Google địa chỉ IP, vị trí gần đúng dựa trên địa chỉ IP, thông tin về tương tác với ứng dụng và quảng cáo, thông tin về sự cố và hiệu suất, cùng các mã nhận dạng như mã quảng cáo Android và mã bộ ứng dụng. Dữ liệu được mã hóa bằng TLS trong quá trình truyền. Việc cá nhân hóa quảng cáo tùy thuộc vào lựa chọn đồng ý và cài đặt của bạn.</p>
+    <p>Ứng dụng dùng Nền tảng thông báo cho người dùng (UMP) của Google để hiển thị các lựa chọn về quyền riêng tư quảng cáo khi cần và xử lý trạng thái đồng ý của bạn. Khi mục <strong>Cài đặt quyền riêng tư quảng cáo</strong> xuất hiện trong trình đơn trên màn hình Ghi chép, bạn có thể thay đổi lựa chọn bất cứ lúc nào. Bạn có thể đặt lại hoặc xóa mã quảng cáo trong phần cài đặt Android. Để biết Google sử dụng và lưu giữ thông tin nhận được như thế nào, hãy xem <a href="https://policies.google.com/technologies/partner-sites?hl=vi">cách Google sử dụng thông tin từ các ứng dụng dùng dịch vụ của Google</a> và <a href="https://policies.google.com/privacy?hl=vi">Chính sách quyền riêng tư của Google</a>.</p>
+    <h2>Xóa dữ liệu và liên hệ</h2>
+    <p>Ghi chép được giữ trên thiết bị cho đến khi bị xóa. Bạn có thể xóa việc cần làm và nhật ký trong ứng dụng. Khi lưu trữ một thói quen, lịch sử thực hiện của thói quen đó vẫn được giữ lại. Xóa dữ liệu của ứng dụng trong cài đặt Android hoặc gỡ cài đặt ứng dụng sẽ xóa ghi chép và bản sao ảnh. Ảnh gốc trong thư viện ảnh không bị ảnh hưởng.</p>
+    <p>Để hỏi về quyền riêng tư hoặc yêu cầu xóa dữ liệu, hãy gửi email đến <a href="mailto:codenum404@gmail.com">codenum404@gmail.com</a>. Nếu bạn liên hệ với NUM404 qua email, nhà phát triển sẽ dùng địa chỉ email và nội dung thư để xử lý yêu cầu.</p>
+  </section>
+  <section id="th" lang="th" aria-labelledby="title-th">
+    <h1 id="title-th">นโยบายความเป็นส่วนตัวของ CheckSsak</h1>
+    <p>นโยบายนี้ใช้กับแอป CheckSsak บน Android ที่ให้บริการโดย NUM404 และมีผลตั้งแต่วันที่ 28 พฤศจิกายน ค.ศ. 2026</p>
+    <h2>ข้อมูลที่จัดเก็บในอุปกรณ์</h2>
+    <p>แอปจะเก็บนิสัย บันทึกการทำตามนิสัย งานที่ต้องทำ อารมณ์ ไดอารี่ สรุปประจำสัปดาห์ และการตั้งค่าการแจ้งเตือนไว้ในพื้นที่เก็บข้อมูลส่วนตัวของแอป เมื่อคุณแนบรูปภาพ แอปจะเข้าถึงเฉพาะรูปที่คุณเลือกผ่านเครื่องมือเลือกรูปภาพของ Android และบันทึกสำเนาไว้เพื่อแสดงในไดอารี่ หากคุณอนุญาตให้แสดงการแจ้งเตือน แอปจะใช้สิทธิ์นี้เพื่อแสดงการแจ้งเตือนที่คุณตั้งไว้สำหรับนิสัยและงานที่ต้องทำ</p>
+    <h2>การส่งและการเก็บรักษาข้อมูล</h2>
+    <p>CheckSsak ไม่มีการสร้างบัญชีผู้ใช้สำหรับแอป ข้อมูลที่คุณบันทึก เช่น นิสัย งานที่ต้องทำ ไดอารี่ รวมถึงรูปภาพที่แนบ จะอยู่ในอุปกรณ์ของคุณและจะไม่ถูกส่งไปยังนักพัฒนา Google หรือบุคคลที่สามรายอื่น Android จำกัดไม่ให้แอปอื่นเข้าถึงพื้นที่เก็บข้อมูลส่วนตัวของแอป ฐานข้อมูลบันทึกและรูปภาพในไดอารี่จะไม่รวมอยู่ในการสำรองข้อมูลของแอปบนคลาวด์หรือการโอนข้อมูลไปยังอุปกรณ์อื่น</p>
+    <h2>โฆษณาจาก Google AdMob</h2>
+    <p>ในเวอร์ชันที่เปิดใช้โฆษณา หน้าบันทึกอาจแสดงโฆษณาแบนเนอร์ และคุณเลือกดูโฆษณารับรางวัลได้ในร้านค้าไข่และต้นอ่อน Google Mobile Ads SDK อาจรวบรวมและส่งข้อมูลไปยัง Google เพื่อแสดงและวัดผลโฆษณา วิเคราะห์ข้อมูล และป้องกันการฉ้อโกง ข้อมูลดังกล่าวอาจรวมถึงที่อยู่ IP และตำแหน่งโดยประมาณจากที่อยู่ IP การโต้ตอบกับแอปและโฆษณา ข้อมูลการขัดข้องและประสิทธิภาพ ตลอดจนตัวระบุ เช่น รหัสโฆษณา Android และรหัสชุดแอป ข้อมูลจะได้รับการเข้ารหัสด้วย TLS ระหว่างการส่ง การปรับโฆษณาตามความสนใจของคุณขึ้นอยู่กับความยินยอมและการตั้งค่าของคุณ</p>
+    <p>แอปใช้แพลตฟอร์มการรับส่งข้อความของผู้ใช้ (UMP) ของ Google เพื่อแสดงตัวเลือกความเป็นส่วนตัวสำหรับโฆษณาเมื่อจำเป็นและประมวลผลสถานะความยินยอมของคุณ หากเมนูในหน้าบันทึกแสดง<strong>การตั้งค่าความเป็นส่วนตัวของโฆษณา</strong> คุณสามารถเปลี่ยนตัวเลือกได้ทุกเมื่อ คุณรีเซ็ตหรือลบรหัสโฆษณาได้ในการตั้งค่า Android หากต้องการทราบว่า Google ใช้และเก็บรักษาข้อมูลที่ได้รับอย่างไร โปรดอ่าน<a href="https://policies.google.com/technologies/partner-sites?hl=th">วิธีที่ Google ใช้ข้อมูลจากแอปที่ใช้บริการของ Google</a>และ<a href="https://policies.google.com/privacy?hl=th">นโยบายความเป็นส่วนตัวของ Google</a></p>
+    <h2>การลบข้อมูลและการติดต่อ</h2>
+    <p>บันทึกจะเก็บอยู่ในอุปกรณ์จนกว่าจะถูกลบ คุณลบงานที่ต้องทำและไดอารี่ได้ในแอป การเก็บนิสัยเข้าคลังจะยังคงเก็บประวัติการทำตามนิสัยไว้ การล้างพื้นที่เก็บข้อมูลของแอปในการตั้งค่า Android หรือการถอนการติดตั้งแอปจะลบบันทึกและสำเนารูปภาพ รูปต้นฉบับในแกลเลอรีจะไม่ได้รับผลกระทบ</p>
+    <p>หากมีคำถามเกี่ยวกับความเป็นส่วนตัวหรือต้องการขอลบข้อมูล โปรดส่งอีเมลไปที่ <a href="mailto:codenum404@gmail.com">codenum404@gmail.com</a> เมื่อคุณติดต่อ NUM404 ทางอีเมล นักพัฒนาจะใช้ที่อยู่อีเมลและข้อความของคุณเพื่อตอบคำถามหรือดำเนินการตามคำขอ</p>
   </section>
 </main>
 </body>

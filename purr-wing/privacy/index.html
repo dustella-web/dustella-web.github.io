@@ -105,6 +105,7 @@
       <h2>Online rankings and retention</h2>
       <p>The app generates a random key on your device and suggests a nickname. It sends the key over HTTPS to verify ownership when posting or updating scores, checking your rank or deleting records. The server stores a hash of the key, nickname, best score, progress, elapsed time and record timestamp by mode. Public rankings can show your nickname, an eight-character tag from the hash, rank and results. Keep real names and contact details out of your nickname.</p>
       <p>NUM404 keeps the records to provide rankings and deletes them from the active database when your deletion request is processed. Cloudflare Workers and D1 host the leaderboard. The service uses IP addresses to limit excessive requests and keeps them out of the ranking database. Recovery copies may remain for up to 7 or 30 days, depending on the service plan.</p>
+      <p>Tap another player to block them or report a nickname. This device saves blocked public tags until you unblock the player or leave the rankings. A report sends only the public tag, nickname and leaderboard to the ranking service. The server marks the reported player for review without saving the reporter’s identity or any free text. The review status is removed when the reported player’s ranking profile is deleted. A restricted nickname can be replaced with a generated name.</p>
       <p class="links"><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy</a> <a href="https://developers.cloudflare.com/d1/reference/time-travel/">D1 recovery</a></p>
       <h2>Google Play updates</h2>
       <p>The app checks Google Play for updates before the welcome screen and when you return to the app. Google Play processes device metadata, app version and the list of installed modules and asset packs to check availability and download size. When an update is found, the app saves the required version code on the device and you must update to keep playing.</p>
@@ -143,6 +144,7 @@
       <h2>온라인 랭킹과 보관 기간</h2>
       <p>앱은 기기에서 임의의 인증 키를 만들고 별명을 제안합니다. 기록을 등록·갱신하거나 내 순위를 확인·삭제할 때 HTTPS로 키를 전송해 소유자를 확인합니다. 서버에는 키의 해시값, 별명, 모드별 최고 점수·진행도·소요 시간과 기록 시각을 저장합니다. 공개 순위표에는 별명, 해시의 앞 8자리로 만든 구분 태그, 순위와 기록이 노출될 수 있습니다. 별명에 실명이나 연락처를 쓰지 마세요.</p>
       <p>NUM404는 랭킹을 제공하는 동안 해당 기록을 보관하며, 삭제 요청이 처리되면 운영 데이터베이스에서 삭제합니다. 서버는 Cloudflare Workers와 D1을 사용합니다. IP 주소는 과도한 요청을 제한하는 데 사용하며 랭킹 데이터베이스에 저장하지 않습니다. 복구용 사본은 서비스 요금제에 따라 최대 7일 또는 30일간 남을 수 있습니다.</p>
+      <p>다른 선수를 누르면 차단하거나 별명을 신고할 수 있습니다. 차단한 선수의 공개 태그는 차단 해제 또는 랭킹 탈퇴 시까지 이 기기에 저장합니다. 신고 시 대상의 공개 태그와 별명, 순위표 종류만 랭킹 서비스로 보냅니다. 서버는 신고자 식별정보나 별도 메시지를 저장하지 않고 대상 선수에 검토 표시를 남깁니다. 검토 상태는 해당 선수의 랭킹 정보가 삭제될 때 함께 삭제되며, 제재된 별명은 자동 생성 이름으로 대체될 수 있습니다.</p>
       <p class="links"><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare 개인정보처리방침</a> <a href="https://developers.cloudflare.com/d1/reference/time-travel/">D1 복구 기간</a></p>
       <h2>Google Play 업데이트</h2>
       <p>동의 화면이 표시되기 전과 앱으로 돌아올 때 Google Play에서 업데이트를 확인합니다. Google Play는 업데이트 제공 여부와 크기를 확인하기 위해 기기 메타데이터, 앱 버전, 설치된 모듈과 애셋 팩 목록을 처리합니다. 새 버전이 확인되면 버전 코드를 기기에 보관하며, 업데이트해야 게임을 계속할 수 있습니다.</p>
@@ -181,6 +183,7 @@
       <h2>オンラインランキングと保存期間</h2>
       <p>端末上でランダムな認証キーを作成し、ニックネームを提案します。記録の登録・更新、自分の順位の確認、削除の際に、本人確認のためキーを HTTPS で送信します。サーバーにはキーのハッシュ値、ニックネーム、モード別の最高スコア、進行度、所要時間、記録日時を保存します。ニックネーム、ハッシュの先頭8文字の識別タグ、順位、記録は一般に公開される場合があります。実名や連絡先は使わないでください。</p>
       <p>NUM404 はランキングの提供に必要な間、記録を保持し、削除依頼の処理時に運用中のデータベースから削除します。Cloudflare Workers と D1 を利用します。IP アドレスは過剰なリクエストの制限に使用し、ランキング用データベースには保存しません。復元用コピーは契約プランにより最長7日または30日間残ることがあります。</p>
+      <p>他のプレイヤーをタップすると、ブロックや名前の通報ができます。ブロックした相手の公開タグは、解除またはランキングからの退会までこの端末に保存します。通報時は相手の公開タグ、名前、ランキングの種類だけを送信します。サーバーは通報者の識別情報や自由記述を保存せず、対象者に審査用の印を付けます。審査状況は対象者のランキング情報の削除と同時に消去されます。制限された名前は自動生成された名前に置き換えることがあります。</p>
       <p class="links"><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare のプライバシー</a> <a href="https://developers.cloudflare.com/d1/reference/time-travel/">D1 の復元期間</a></p>
       <h2>Google Playの更新</h2>
       <p>初回画面の表示前とアプリに戻ったときにGoogle Playで更新を確認します。Google Playは更新の有無や容量を判定するため、端末のメタデータ、アプリのバージョン、インストール済みのモジュールとアセットパックの一覧を処理します。更新がある場合は必要なバージョンコードを端末に保存し、更新後にプレイを続けられます。</p>
@@ -219,6 +222,7 @@
       <h2>線上排行榜及保存期限</h2>
       <p>應用程式會在裝置上隨機產生驗證金鑰，並提供建議暱稱。提交或更新成績、查詢自己的排名或刪除紀錄時，應用程式會透過 HTTPS 傳送金鑰，以確認紀錄的擁有者。伺服器會儲存金鑰的雜湊值、暱稱、各模式的最高分數、進度、耗時及紀錄時間。公開排行榜可能顯示暱稱、雜湊值前 8 個字元組成的識別碼、名次與成績。請勿使用真實姓名或聯絡資訊作為暱稱。</p>
       <p>NUM404 會在提供排行榜服務所需的期間保存這些紀錄，處理刪除要求時會從使用中的資料庫移除紀錄。排行榜使用 Cloudflare Workers 和 D1。IP 位址用於限制過多的請求，不會存入排行榜資料庫。依服務方案而定，復原用的副本最長可能保留 7 天或 30 天。</p>
+      <p>輕觸其他玩家即可封鎖對方或檢舉暱稱。封鎖對象的公開標籤會留在此裝置，直到解除封鎖或退出排行榜。檢舉時只會將對方的公開標籤、暱稱和排行榜類型傳送至排行榜服務。伺服器會標記該玩家以供審核，不儲存檢舉人的識別資訊或任何自由輸入的訊息。審核狀態會隨該玩家的排行榜資料一併刪除。受到限制的暱稱可能會改為自動產生的名稱。</p>
       <p class="links"><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare 隱私權政策</a> <a href="https://developers.cloudflare.com/d1/reference/time-travel/">D1 復原期限</a></p>
       <h2>Google Play 更新</h2>
       <p>應用程式會在顯示首次啟動畫面前以及返回應用程式時透過 Google Play 檢查更新。Google Play 會處理裝置中繼資料、應用程式版本、已安裝模組和資源包的清單，以確認是否有更新及其大小。若有更新，應用程式會在裝置上儲存所需的版本代碼。必須完成更新才能繼續遊戲。</p>
@@ -257,6 +261,7 @@
       <h2>在线排行榜和保存期限</h2>
       <p>应用会在设备上随机生成验证密钥，并推荐昵称。提交或更新成绩、查询自己的排名或删除记录时，应用会通过 HTTPS 发送密钥，以验证记录的归属。服务器会存储密钥的哈希值、昵称、各模式的最高分数、进度、用时和记录时间。公开排行榜可能显示您的昵称、由哈希值前 8 个字符组成的标记、排名和成绩。请勿在昵称中使用真实姓名或联系方式。</p>
       <p>NUM404 在提供排行榜服务所需的期间内保存记录，并在处理删除请求时从使用中的数据库移除记录。排行榜使用 Cloudflare Workers 和 D1 服务。IP 地址用于限制过多的请求，不会存入排行榜数据库。根据服务套餐，用于恢复数据的副本最长可能保留 7 天或 30 天。</p>
+      <p>轻触其他玩家即可屏蔽对方或举报昵称。被屏蔽玩家的公开标签会保存在此设备上，直到取消屏蔽或退出排行榜。举报时只向排行榜服务发送对方的公开标签、昵称和排行榜类型。服务器会标记该玩家以供审核，不保存举报人的身份信息或任何自由输入的消息。审核状态会随该玩家的排行榜资料一并删除。受限昵称可能会替换为自动生成的名称。</p>
       <p class="links"><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare 隐私政策</a> <a href="https://developers.cloudflare.com/d1/reference/time-travel/">D1 恢复期限</a></p>
       <h2>Google Play 更新</h2>
       <p>应用会在显示首次启动界面前以及返回应用时通过 Google Play 检查更新。Google Play 会处理设备元数据、应用版本、已安装模块和资源包的列表，以确定更新是否可用及其大小。如果有更新，应用会在设备上保存所需的版本代码。必须完成更新才能继续游戏。</p>
@@ -295,6 +300,7 @@
       <h2>Bảng xếp hạng trực tuyến và thời hạn lưu giữ</h2>
       <p>Ứng dụng tạo một khóa ngẫu nhiên trên thiết bị và gợi ý biệt danh. Khóa được gửi qua HTTPS để xác minh quyền sở hữu khi bạn đăng, cập nhật, xem thứ hạng của mình hoặc xóa thành tích. Máy chủ lưu giá trị băm của khóa, biệt danh, điểm cao nhất, tiến độ, thời lượng và thời điểm ghi nhận theo từng chế độ. Bảng xếp hạng có thể công khai biệt danh, mã gồm 8 ký tự đầu của giá trị băm, thứ hạng và thành tích. Bạn nên tránh dùng tên thật hoặc thông tin liên hệ trong biệt danh.</p>
       <p>NUM404 lưu giữ thành tích để cung cấp bảng xếp hạng và xóa khỏi cơ sở dữ liệu đang hoạt động khi xử lý yêu cầu xóa. Bảng xếp hạng sử dụng Cloudflare Workers và D1. Dịch vụ dùng địa chỉ IP để hạn chế yêu cầu quá mức và không lưu IP trong cơ sở dữ liệu xếp hạng. Các bản sao dùng để khôi phục có thể được giữ tối đa 7 hoặc 30 ngày tùy gói dịch vụ.</p>
+      <p>Chạm vào người chơi khác để chặn hoặc báo cáo biệt danh. Thiết bị lưu mã thẻ công khai của người bị chặn cho đến khi bạn bỏ chặn hoặc rời bảng xếp hạng. Báo cáo chỉ gửi mã thẻ công khai, biệt danh của người đó và loại bảng xếp hạng đến dịch vụ xếp hạng. Máy chủ đánh dấu người chơi để xét duyệt, không lưu danh tính người báo cáo hay tin nhắn tự nhập. Trạng thái xét duyệt bị xóa cùng hồ sơ xếp hạng của người bị báo cáo. Biệt danh bị hạn chế có thể được thay bằng tên tạo tự động.</p>
       <p class="links"><a href="https://www.cloudflare.com/privacypolicy/">Quyền riêng tư tại Cloudflare</a> <a href="https://developers.cloudflare.com/d1/reference/time-travel/">Thời hạn khôi phục D1</a></p>
       <h2>Cập nhật qua Google Play</h2>
       <p>Ứng dụng kiểm tra bản cập nhật qua Google Play trước khi hiển thị màn hình đầu tiên và khi bạn quay lại. Google Play xử lý siêu dữ liệu thiết bị, phiên bản ứng dụng, danh sách mô-đun và gói tài nguyên đã cài để xác định bản cập nhật và dung lượng tải. Nếu có bản mới, ứng dụng lưu mã phiên bản cần thiết trên thiết bị. Bạn phải cập nhật để tiếp tục chơi.</p>
@@ -333,6 +339,7 @@
       <h2>Ranking en línea y plazos de conservación</h2>
       <p>La aplicación genera una clave aleatoria en el dispositivo y sugiere un apodo. Envía la clave por HTTPS para verificar la titularidad al publicar o actualizar marcas, consultar tu posición o borrar registros. El servidor guarda un resumen criptográfico de la clave, el apodo y, por modo, la mejor puntuación, el progreso, el tiempo empleado y la fecha y hora de la marca. El ranking público puede mostrar el apodo, una etiqueta con los 8 primeros caracteres del resumen, la posición y los resultados. Evita incluir nombres reales o datos de contacto en el apodo.</p>
       <p>NUM404 conserva las marcas para ofrecer el ranking y las elimina de la base de datos activa al procesar tu solicitud de borrado. El ranking se aloja en Cloudflare Workers y D1. El servicio usa la dirección IP para limitar el exceso de solicitudes y no la guarda en la base de datos del ranking. Las copias de recuperación pueden conservarse hasta 7 o 30 días, según el plan del servicio.</p>
+      <p>Toca a otro piloto para bloquearlo o denunciar su apodo. Las etiquetas públicas bloqueadas se guardan en este dispositivo hasta que retires el bloqueo o abandones la clasificación. Solo se envían la etiqueta pública, el apodo del piloto denunciado y la tabla. El servidor marca al piloto para su revisión sin guardar la identidad de quien denuncia ni mensajes de texto libre. El estado de la revisión se elimina al borrar el perfil del piloto denunciado. Los apodos restringidos pueden sustituirse por nombres generados automáticamente.</p>
       <p class="links"><a href="https://www.cloudflare.com/privacypolicy/">Privacidad en Cloudflare</a> <a href="https://developers.cloudflare.com/d1/reference/time-travel/">Recuperación de D1</a></p>
       <h2>Actualizaciones de Google Play</h2>
       <p>Antes de la pantalla de inicio y al volver a la aplicación, se comprueba si hay actualizaciones en Google Play. Para comprobar la disponibilidad y el tamaño de la descarga, Google Play procesa metadatos del dispositivo, la versión de la aplicación y la lista de módulos y paquetes de recursos instalados. Si hay una actualización, se guarda el código de versión necesario en el dispositivo y debes actualizar para seguir jugando.</p>
